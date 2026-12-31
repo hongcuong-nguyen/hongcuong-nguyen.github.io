@@ -3,784 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyen Hong Cuong (Will) — VinUniversity</title>
-  <meta name="description" content="Nguyen Hong Cuong (Will) — Research Assistant at VinUniversity and HySonLab, UAB. Reliable LLMs, diffusion language models, and machine learning for materials science." />
-
-  <!-- Custom Favicon (Logo trên tab trình duyệt) -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,-apple-system,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF' letter-spacing='-1'%3EHC%3C/text%3E%3C/svg%3E"
-  />
-
+  <title>Nguyen Hong Cuong (Will) — AI Research</title>
+  <meta name="description" content="Nguyen Hong Cuong (Will) — AI researcher working on AI for Science, diffusion language models, and reliable large language models." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23FFFFFF'%3EHC%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --blue: #1D4ED8;
-      --blue-hover: #1E40AF;
-      --red-hover: #DC2626;
-      --heading: #111827;
-      --text: #374151;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --bg: #FFFFFF;
-      --bg-subtle: #F9FAFB;
-      --max-w: 940px;
+      --black: #111111;
+      --gray: #4B5563;
+      --green: #15803D;
+      --green-dark: #14532D;
+      --green-soft: #F0FDF4;
+      --line: #E5E7EB;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font: 400 1rem/1.65 var(--sans); color: var(--gray); background: #FFFFFF; }
+    ul { list-style: none; }
+    a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--green-dark); }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+    strong, h1, h2, h3 { color: var(--black); font-weight: 600; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    header { position: sticky; top: 0; z-index: 1; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+    .bar { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; }
+    .bar a { color: var(--gray); text-decoration: none; font-size: .95rem; }
+    .bar a:hover { color: var(--green); }
+    .bar .brand { color: var(--black); font-weight: 600; font-size: 1.05rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
+    .layout { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 2rem; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3.5rem; align-items: start; }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
+    aside { position: sticky; top: 5.5rem; }
+    aside img { display: block; width: 200px; height: 220px; object-fit: cover; object-position: 50% 25%; border-radius: 14px; border: 1px solid var(--line); }
+    h1 { font-size: 1.4rem; line-height: 1.25; margin: 1rem 0 .5rem; }
+    .roles { font-size: .92rem; line-height: 1.45; }
+    .roles li { margin-bottom: .4rem; }
+    .cv { display: block; margin: 1rem 0 .6rem; padding: .6rem; border-radius: 6px; background: var(--green); color: #FFFFFF; text-align: center; font-weight: 600; font-size: .92rem; text-decoration: none; }
+    .cv:hover { background: var(--green-dark); color: #FFFFFF; }
+    .links a { display: block; padding: .22rem 0; color: var(--gray); font-size: .92rem; text-decoration: none; }
+    .links a:hover { color: var(--green); }
 
-    a {
-      color: #111827;
-      text-decoration: none;
-      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-    }
+    section { margin-bottom: 2.4rem; }
+    h2 { font: 600 1.55rem/1.3 var(--serif); padding-bottom: .4rem; margin-bottom: .9rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1rem; line-height: 1.5; }
+    p + p { margin-top: .8rem; }
 
-    a:hover {
-      color: var(--red-hover);
-    }
+    .dots li { position: relative; padding-left: 1.1rem; }
+    .dots li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .interests { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .35rem 1rem; }
 
-    /* Hero Section (Modeled after Prof. Le Duy Dung's layout) */
-    .hero-wrapper {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 2.75rem;
-    }
+    .when { color: var(--green); font-weight: 500; white-space: nowrap; }
+    .compact li { margin-bottom: .25rem; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 2.75rem;
-      align-items: start;
-    }
+    .pubs > li { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+    .pubs > li:first-child { padding-top: 0; }
+    .pubs > li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pubs h3 { font: 500 1.1rem/1.4 var(--serif); }
+    .pubs p { font-size: .94rem; margin-top: .2rem; }
+    .btn { display: inline-block; margin-top: .5rem; padding: .15rem .65rem; border: 1px solid var(--green); border-radius: 4px; font-size: .84rem; text-decoration: none; }
+    .btn:hover { background: var(--green-soft); }
 
-    .avatar-ring {
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      padding: 4px;
-      background: #FFFFFF;
-      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
-      border: 1px solid #F3F4F6;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .jobs > li { margin-bottom: 1.1rem; }
+    .jobs p { font-size: .94rem; }
+    .jobs .dots { font-size: .94rem; margin-top: .2rem; }
 
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
+    footer { border-top: 1px solid var(--line); padding: 1.25rem 1.5rem; text-align: center; font-size: .86rem; }
 
-    .avatar-fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%);
-      color: #FFFFFF;
-      font-size: 2.5rem;
-      font-weight: 700;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-name {
-      font-size: 2.35rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.028em;
-      line-height: 1.18;
-      margin-bottom: 0.55rem;
-    }
-
-    .hero-name .nickname {
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .hero-role {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 0.3rem;
-    }
-
-    .hero-affiliation {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-bio {
-      font-size: 0.96rem;
-      color: var(--text);
-      margin-bottom: 0.95rem;
-      font-weight: 400;
-    }
-
-    /* Inline links: bold + darker color, turn red on hover */
-    .inline-link {
-      font-weight: 600;
-      color: #111827;
-      border-bottom: 1px solid #CBD5E1;
-      padding-bottom: 1px;
-    }
-
-    .inline-link:hover {
-      color: var(--red-hover);
-      border-bottom-color: var(--red-hover);
-    }
-
-    /* Pill Action Buttons */
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.45rem;
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.58rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: #374151;
-      cursor: pointer;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--red-hover);
-      color: var(--red-hover);
-      background: #FEF2F2;
-    }
-
-    .pill-btn.primary {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-    }
-
-    .pill-btn.primary:hover {
-      background: var(--blue-hover);
-      border-color: var(--blue-hover);
-      color: #FFFFFF;
-    }
-
-    /* Horizontal Section Navigation Bar (Below Hero) */
-    .subnav-bar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .subnav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      align-items: center;
-    }
-
-    .subnav-inner a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #374151;
-    }
-
-    .subnav-inner a:hover {
-      color: var(--red-hover);
-    }
-
-    /* Main Content Sections */
-    main {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 4rem;
-    }
-
-    section {
-      margin-bottom: 3.5rem;
-      scroll-margin-top: 4.75rem;
-    }
-
-    .section-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 0.25rem;
-    }
-
-    .section-heading {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.02em;
-      margin-bottom: 1.35rem;
-    }
-
-    /* News List */
-    .news-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .news-list li {
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 1rem;
-      font-size: 0.94rem;
-      align-items: baseline;
-    }
-
-    .news-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--blue);
-      background: #EFF6FF;
-      border: 1px solid #DBEAFE;
-      padding: 0.14rem 0.5rem;
-      border-radius: 6px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    /* Clean Cards */
-    .card-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .card {
-      padding: 1.3rem 1.4rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .card:hover {
-      border-color: #D1D5DB;
-      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.35rem;
-    }
-
-    .card-title {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--heading);
-      line-height: 1.45;
-    }
-
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 500;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .badge.venue {
-      background: #FEF2F2;
-      color: #B91C1C;
-      border-color: #FECACA;
-    }
-
-    .card-meta {
-      font-size: 0.89rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
-
-    .card-desc {
-      font-size: 0.93rem;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-    }
-
-    .card-bullets {
-      padding-left: 1.15rem;
-      font-size: 0.92rem;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.8rem;
-    }
-
-    .btn-sm {
-      font-size: 0.8rem;
-      padding: 0.32rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: #111827;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .btn-sm:hover {
-      border-color: var(--red-hover);
-      color: var(--red-hover);
-      background: #FEF2F2;
-    }
-
-    .collapsible {
-      display: none;
-      margin-top: 0.9rem;
-      padding: 0.95rem 1.05rem;
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-
-    .collapsible.open {
-      display: block;
-    }
-
-    .collapsible pre {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: var(--heading);
-      margin-top: 0.45rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
-      padding: 1.75rem 1.5rem;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      font-weight: 600;
-      color: #111827;
-    }
-
-    footer a:hover {
-      color: var(--red-hover);
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: var(--heading);
-      color: #FFFFFF;
-      padding: 0.65rem 1.05rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 200;
-    }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 720px) {
-      .hero-wrapper {
-        padding: 2.25rem 1.25rem 2rem;
-      }
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      .avatar-ring {
-        width: 132px;
-        height: 132px;
-      }
-      .hero-name {
-        font-size: 1.9rem;
-      }
-      .subnav-inner {
-        gap: 1.1rem;
-        padding: 0.8rem 1.25rem;
-      }
-      .news-list li {
-        grid-template-columns: 1fr;
-        gap: 0.28rem;
-      }
-      .news-date {
-        width: fit-content;
-      }
+    @media (max-width: 820px) {
+      header { position: static; }
+      html { scroll-padding-top: 1rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1.5rem; }
+      aside { position: static; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hero Section -->
-  <header class="hero-wrapper" id="top">
-    <div class="hero">
-      <div class="avatar-ring">
-        <img
-          id="profile-photo"
-          src="https://drive.google.com/file/d/1Jik3xD_ot9wEeTwzwK3awE-vKeTZAgRd/view?usp=sharing"
-          alt="Nguyen Hong Cuong (Will)"
-          referrerpolicy="no-referrer"
-          onerror="handleAvatarError(this)"
-        />
-        <div id="avatar-fallback" class="avatar-fallback">HC</div>
-      </div>
-
-      <div>
-        <h1 class="hero-name">Nguyen Hong Cuong <span class="nickname">(Will)</span></h1>
-        <div class="hero-role">Research Assistant · Reliable LLMs and Machine Learning for Materials Science</div>
-        <div class="hero-affiliation">College of Engineering & Computer Science, VinUniversity · HySonLab, UAB</div>
-
-        <p class="hero-bio">
-          I am an early-career researcher with a Computer Science background and industry experience building LLM applications, multi-agent systems, and GraphRAG pipelines. My research interests are the reliable use of large language models, diffusion language models, machine learning for materials science, and machine learning for sensor and time-series data.
-        </p>
-        <p class="hero-bio">
-          Currently, I conduct AI for Materials Discovery research at the College of Engineering & Computer Science, VinUniversity as part of the interdisciplinary
-          <a class="inline-link" href="https://vinuni-vinmatics-sc.github.io/" target="_blank" rel="noopener">VINMATICS-SC</a>
-          project, and serve as a Research Assistant at
-          <a class="inline-link" href="https://github.com/HySonLab/" target="_blank" rel="noopener">HySonLab</a>,
-          University of Alabama at Birmingham (UAB) under the supervision of
-          <a class="inline-link" href="https://hytruongson.github.io/HySonLab/" target="_blank" rel="noopener">Prof. Truong-Son Hy</a>.
-        </p>
-
-        <div class="hero-actions">
-          <a class="pill-btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
-          <a class="pill-btn" href="https://github.com/hongcuong26-debug" target="_blank" rel="noopener">GitHub</a>
-          <a class="pill-btn" href="https://scholar.google.com/citations?user=rdWRZagAAAAJ&hl=vi" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="pill-btn" href="https://openreview.net/profile?id=%7ENguyen_Hong_Cuong2" target="_blank" rel="noopener">OpenReview</a>
-          <a class="pill-btn" href="https://linkedin.com/in/nghongcuong" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Horizontal Navigation Bar -->
-  <nav class="subnav-bar" aria-label="Section Navigation">
-    <div class="subnav-inner">
+<header>
+  <div class="bar">
+    <a class="brand" href="#about">Nguyen Hong Cuong</a>
+    <nav aria-label="Sections">
+      <a href="#about">Home</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#research">Research</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#awards">Awards</a>
-      <a href="#skills">Skills</a>
-      <a href="https://github.com/hongcuong26-debug" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </nav>
+      <a href="#teaching">Teaching</a>
+      <a href="#awards">Honors and Awards</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <img src="photo.webp" width="200" height="220" alt="Portrait of Nguyen Hong Cuong" />
+    <h1>Nguyen Hong Cuong (Will)</h1>
+    <ul class="roles">
+      <li>Research Assistant @ VINMATICS-SC, VinUniversity, Vietnam</li>
+      <li>AI Research @ Knovel Engineering, Singapore</li>
+      <li>Research Associate @ HySonLab, University of Alabama at Birmingham, USA</li>
+    </ul>
+    <a class="cv" href="cv.pdf" target="_blank" rel="noopener">View CV</a>
+    <ul class="links">
+      <li><a href="mailto:hongcuong0626@gmail.com">Gmail</a></li>
+      <li><a href="https://linkedin.com/in/nghongcuong" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=rdWRZagAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      <li><a href="https://github.com/hongcuong26-debug" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://openreview.net/profile?id=%7ENguyen_Hong_Cuong2" target="_blank" rel="noopener">OpenReview</a></li>
+    </ul>
+  </aside>
 
   <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>Hi! I'm Nguyen Hong Cuong (Will), a Research Assistant on the <a href="https://vinuni-vinmatics-sc.github.io/" target="_blank" rel="noopener">VINMATICS-SC</a> project at VinUniversity. I also do AI research at Knovel Engineering, Singapore, and I am a Research Associate at <a href="https://github.com/HySonLab" target="_blank" rel="noopener">HySonLab</a>, University of Alabama at Birmingham, USA, advised by <a href="https://scholar.google.com/citations?user=JiKBo6UAAAAJ" target="_blank" rel="noopener">Prof. Truong-Son Hy</a>.</p>
+      <p>My research focuses on <strong>AI for Science</strong>: using machine learning to study materials such as supercapacitors, polymers, and perovskite solar cells.</p>
+      <p>I also study <strong>diffusion language models</strong> and <strong>reliable large language models</strong>. I investigate why these models make certain errors, and how to check whether the data they extract is supported by its source.</p>
+    </section>
 
-    <!-- News -->
+    <section id="interests">
+      <h2>Research Interests</h2>
+      <ul class="dots interests">
+        <li>AI for Science</li>
+        <li>AI for Materials Science</li>
+        <li>Diffusion Language Models</li>
+        <li>Reliable LLMs</li>
+        <li>LLM Evaluation</li>
+        <li>Graph Neural Networks</li>
+        <li>Multimodal Learning</li>
+        <li>Sensor and Time-Series Data</li>
+      </ul>
+    </section>
+
     <section id="news">
-      <div class="section-eyebrow">Latest Updates</div>
-      <h2 class="section-heading">News</h2>
-      <ul class="news-list">
+      <h2>News</h2>
+      <ul class="compact">
+        <li><span class="when">[Dec 2026]</span> Started <strong>AI Research</strong> at Knovel Engineering, Singapore (remote).</li>
+        <li><span class="when">[Dec 2026]</span> Released two papers on arXiv, on <a href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener">LLM data extraction</a> and <a href="https://arxiv.org/abs/2612.44461" target="_blank" rel="noopener">diffusion language models</a>.</li>
+        <li><span class="when">[Dec 2026]</span> Received an <strong>OpenAlex API Usage Grant</strong> ($1,000).</li>
+        <li><span class="when">[Sep 2026]</span> Joined <strong>VINMATICS-SC</strong> at VinUniversity as a Research Assistant.</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="pubs">
         <li>
-          <span class="news-date">Dec 2026</span>
-          <span>Released two preprints on arXiv: <a class="inline-link" href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener">auditing LLM extraction of perovskite solar cell data</a> and <a class="inline-link" href="https://arxiv.org/abs/2612.44461" target="_blank" rel="noopener">position reuse in diffusion language models</a>.</span>
+          <h3>[2026] Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate</h3>
+          <p><strong>Hong Cuong Nguyen</strong>, Dinh Long Do, Truong-Son Hy.</p>
+          <a class="btn" href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener" aria-label="arXiv: Physics Checks Expose, but Forced Repair Fabricates">arXiv</a>
         </li>
         <li>
-          <span class="news-date">2026</span>
-          <span>Received an OpenAlex API Usage Grant ($1,000) for large-scale LLM auditing of perovskite solar cell papers (PerovAudit).</span>
+          <h3>[2026] Why Do Diffusion Language Models Reuse Occupied Positions? Controlled Interventions on Crystal Generation</h3>
+          <p><strong>Hong Cuong Nguyen</strong>.</p>
+          <a class="btn" href="https://arxiv.org/abs/2612.44461" target="_blank" rel="noopener" aria-label="arXiv: Why Do Diffusion Language Models Reuse Occupied Positions?">arXiv</a>
         </li>
         <li>
-          <span class="news-date">Sep 2026</span>
-          <span>Joined the College of Engineering & Computer Science, VinUniversity as Research Assistant on the interdisciplinary <a class="inline-link" href="https://vinuni-vinmatics-sc.github.io/" target="_blank" rel="noopener">VINMATICS-SC</a> project.</span>
+          <h3>[2026] ForceD: Diagnosing and Preventing Duplicate-Token Collapse in Parallel Diffusion Decoding</h3>
+          <p><strong>Hong Cuong Nguyen</strong>, Thanh Huy Van, Dinh Long Do, Duc Tai Vo, Duy Hung Phan.</p>
         </li>
         <li>
-          <span class="news-date">2026</span>
-          <span>Joined <a class="inline-link" href="https://github.com/HySonLab/" target="_blank" rel="noopener">HySonLab</a>, University of Alabama at Birmingham (UAB) as Research Assistant under <a class="inline-link" href="https://hytruongson.github.io/HySonLab/" target="_blank" rel="noopener">Prof. Truong-Son Hy</a>, focusing on GNNs and Equivariant Neural Networks.</span>
+          <h3>[2026] 3D Conformer-Aware Multimodal Machine Learning for Soft High-k Polymer Elastomers</h3>
+          <p>Brijesh FNU, Viet Thanh Duy Nguyen, <strong>Hong Cuong Nguyen</strong>, Ashima Sharma, Md Harun Rashid Molla, Chengyi Xu, Truong-Son Hy.</p>
         </li>
       </ul>
     </section>
 
-    <!-- Publications & Manuscripts -->
-    <section id="publications">
-      <div class="section-eyebrow">Scholarly Work</div>
-      <h2 class="section-heading">Publications and Manuscripts</h2>
-      <div class="card-stack">
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate</div>
-            <span class="badge venue">Preprint 2026</span>
-          </div>
-          <div class="card-meta"><strong>Hong Cuong Nguyen</strong>, Dinh Long Do, and Truong-Son Hy</div>
-          <p class="card-desc">Audited 15,139 LLM-extracted records from 1,785 papers. Forcing two LLMs to repair flagged records made them invent values in 91% and 85% of cases; requiring source evidence cut this to below 1%, but fewer errors were corrected.</p>
-          <div class="card-actions"><a class="btn-sm" href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener">arXiv:2612.29853</a></div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">Why Do Diffusion Language Models Reuse Occupied Positions? Controlled Interventions on Crystal Generation</div>
-            <span class="badge venue">Under review · TMLR</span>
-          </div>
-          <div class="card-meta"><strong>Hong Cuong Nguyen</strong></div>
-          <p class="card-desc">On 1,000 crystals written as text, two diffusion language models put at least two atoms at the same position in 56–67% of readable outputs, compared with 4–11% for two autoregressive models of similar size.</p>
-          <div class="card-actions"><a class="btn-sm" href="https://arxiv.org/abs/2612.44461" target="_blank" rel="noopener">arXiv:2612.44461</a></div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">ForceD: Diagnosing and Preventing Duplicate-Token Collapse in Parallel Diffusion Decoding</div>
-            <span class="badge venue">Under review · TMLR</span>
-          </div>
-          <div class="card-meta"><strong>Hong Cuong Nguyen</strong>, Thanh Huy Van, Dinh Long Do, Duc Tai Vo, and Duy Hung Phan</div>
-          <p class="card-desc">Proposes a decoding-time method that prevents token collisions without retraining.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">3D Conformer-Aware Multimodal Machine Learning for Soft High-k Polymer Elastomers</div>
-            <span class="badge venue">Under review · Digital Discovery</span>
-          </div>
-          <div class="card-meta">Brijesh FNU, Viet Thanh Duy Nguyen, <strong>Hong Cuong Nguyen</strong>, Ashima Sharma, Md Harun Rashid Molla, Chengyi Xu, and Truong-Son Hy</div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Research Experience -->
-    <section id="research">
-      <div class="section-eyebrow">Academic Appointments</div>
-      <h2 class="section-heading">Research Experience</h2>
-      <div class="card-stack">
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">College of Engineering & Computer Science, VinUniversity</div>
-            <span class="badge">Sep 2026 – Present · Hanoi, Vietnam</span>
-          </div>
-          <div class="card-meta">
-            Research Assistant – AI for Materials Discovery · Project:
-            <a class="inline-link" href="https://vinuni-vinmatics-sc.github.io/" target="_blank" rel="noopener">VINMATICS-SC</a>
-          </div>
-          <ul class="card-bullets">
+    <section id="experience">
+      <h2>Research Experience</h2>
+      <ul class="jobs">
+        <li>
+          <h3><span class="when">[2026.12 – Present]</span> AI Research — Knovel Engineering, Singapore (Remote)</h3>
+        </li>
+        <li>
+          <h3><span class="when">[2026.09 – Present]</span> Research Assistant — VINMATICS-SC, VinUniversity, Vietnam</h3>
+          <ul class="dots">
             <li>Cleaned and standardized data from published papers, with automated checks, for an AI platform that designs supercapacitor materials.</li>
             <li>Tested exploratory prediction models with cross-validation grouped by source paper and 90% prediction intervals.</li>
           </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">
-              <a class="inline-link" href="https://github.com/HySonLab/" target="_blank" rel="noopener">HySonLab</a>, Department of Computer Science, University of Alabama at Birmingham (UAB)
-            </div>
-            <span class="badge">2026 – Present · Birmingham, Alabama, USA</span>
-          </div>
-          <div class="card-meta">
-            Research Assistant – AI for Scientific Discovery · Research Supervisor:
-            <a class="inline-link" href="https://hytruongson.github.io/HySonLab/" target="_blank" rel="noopener">Prof. Truong-Son Hy</a>
-          </div>
-          <ul class="card-bullets">
+        </li>
+        <li>
+          <h3><span class="when">[2026 – Present]</span> Research Associate — <a href="https://github.com/HySonLab" target="_blank" rel="noopener">HySonLab</a>, University of Alabama at Birmingham, USA</h3>
+          <p>Advised by <a href="https://scholar.google.com/citations?user=JiKBo6UAAAAJ" target="_blank" rel="noopener">Prof. Truong-Son Hy</a></p>
+          <ul class="dots">
             <li>Working on graph neural networks and multimodal models for polymers.</li>
             <li>Built an evaluation protocol with data-leakage tests, bootstrap confidence intervals, and paired significance tests.</li>
           </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Production Engineering Experience -->
-    <section id="experience">
-      <div class="section-eyebrow">Industry Background</div>
-      <h2 class="section-heading">Production Engineering Experience</h2>
-      <div class="card-stack">
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">AMOIQ — Core AI / Backend Engineer</div>
-            <span class="badge">Jan 2026 – Sep 2026 · California, USA (Remote)</span>
-          </div>
-          <ul class="card-bullets">
-            <li>Developed AmoIQ EIOS, an AI orchestration layer integrating 20+ platforms, live with 5 beta tenants and 100+ daily users.</li>
-            <li>Designed a configuration-driven Multi-Agent engine compiling database execution graphs into LangGraph pipelines.</li>
-            <li>Built a unified tool registry supporting 170+ business actions with Pydantic validation and 5 reusable routing modes.</li>
-            <li>Architected a 5-tier memory system with Redis semantic caching, reducing query recall latency by approximately 73%; implemented Neo4j GraphRAG for multi-hop reasoning.</li>
-            <li>Isolated each tenant's data, prompts, and workflow versions, and added tool-call checks and token budgets to prevent failures in long chats.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">CMC Global Company Limited — Artificial Intelligence Engineer</div>
-            <span class="badge">Jan 2026 – Sep 2026 · Ho Chi Minh City, Vietnam</span>
-          </div>
-          <ul class="card-bullets">
-            <li>Designed and deployed enterprise OCR pipelines using Azure Document Intelligence to extract key-value data from complex administrative documents into PostgreSQL.</li>
-            <li>Optimized prompts on Azure AI Services for structured document understanding and reasoning consistency.</li>
-            <li>Built AI microservice integrations connecting enterprise backends with mobile gateways through REST APIs and Microsoft Power Automate.</li>
-            <li>Evaluated LLM-powered outbound voicebot systems, analyzing behavioral failure modes and reducing hallucinations and response latency.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">Bosch Global Software Technologies — Artificial Intelligence Engineer Intern</div>
-            <span class="badge">Jan 2025 – Jul 2025 · Ho Chi Minh City, Vietnam</span>
-          </div>
-          <ul class="card-bullets">
-            <li>Developed an AI-powered Deep Research platform integrating SearXNG, Tavily, and Market Mind for multi-source retrieval, synthesis, and report generation.</li>
-            <li>Designed multi-stage LLM workflows using GPT-4 and LangGraph for research planning, requirement refinement, evidence synthesis, and presentation generation.</li>
-            <li>Deployed enterprise AI applications on on-premise infrastructure, including system configuration, deployment automation, and production integration.</li>
-            <li>Conducted large-scale validation, usability testing, and edge-case analysis to improve the robustness of AI-generated reports.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <div class="section-eyebrow">Academic Background</div>
-      <h2 class="section-heading">Education</h2>
-      <div class="card-stack">
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title">Vingroup–VinUniversity AI IN ACTION, Batch 4</div>
-            <span class="badge">Sep 2026 – Dec 2026 · Hanoi, Vietnam</span>
-          </div>
-          <p class="card-desc">12-week full-time applied AI program.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Honors, Awards and Grants -->
-    <section id="awards">
-      <div class="section-eyebrow">Recognition</div>
-      <h2 class="section-heading">Honors, Awards and Grants</h2>
-      <ul class="news-list">
-        <li><span class="news-date">2026</span><span><strong>OpenAlex API Usage Grant ($1,000)</strong>, OurResearch / OpenAlex — large-scale LLM auditing of ~12,000 full-text perovskite solar cell papers (PerovAudit).</span></li>
-        <li><span class="news-date">2026</span><span><strong>Research Support / Funding</strong>, HySonLab, UAB — compute and API support for PerovAudit and polymer ML.</span></li>
-        <li><span class="news-date">2025</span><span><strong>Top 12 Finalist</strong>, Bosch CodeRace Challenge.</span></li>
+        </li>
+        <li>
+          <h3><span class="when">[2026.09 – 2026.12]</span> AI IN ACTION, Batch 4 — Vingroup–VinUniversity, Vietnam</h3>
+          <p>12-week full-time applied AI program.</p>
+        </li>
       </ul>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <div class="section-eyebrow">Toolbox</div>
-      <h2 class="section-heading">Skills</h2>
-      <ul class="card-bullets">
-        <li><strong>AI &amp; ML:</strong> PyTorch, Hugging Face Transformers, PyTorch Geometric, LangGraph, scikit-learn, XGBoost, LightGBM, RDKit, LLM evaluation</li>
-        <li><strong>Programming:</strong> Python, TypeScript, SQL, LaTeX</li>
-        <li><strong>Systems &amp; Data:</strong> FastAPI, REST APIs, Pydantic, Docker, Linux (Ubuntu), Git, GitLab CI/CD, PostgreSQL, MySQL, Supabase, Redis, Neo4j, Qdrant</li>
-        <li><strong>Languages:</strong> Vietnamese (native), English (working proficiency), Chinese (HSK 4)</li>
+    <section id="industry">
+      <h2>Industry Experience</h2>
+      <ul class="jobs">
+        <li>
+          <h3><span class="when">[2026.01 – 2026.09]</span> Core AI / Backend Engineer (Part-time) — AMOIQ, USA (Remote)</h3>
+          <ul class="dots">
+            <li>Built an AI layer connecting 20+ business platforms, live with 5 beta tenants and 100+ daily users.</li>
+            <li>Designed a multi-agent engine that compiles database-stored agent graphs into LangGraph, with a tool registry for 170+ business actions.</li>
+            <li>Designed a five-tier memory system that cut recall latency by about 73%, and Neo4j GraphRAG for multi-hop reasoning.</li>
+          </ul>
+        </li>
+        <li>
+          <h3><span class="when">[2026.01 – 2026.09]</span> Artificial Intelligence Engineer — CMC Global, Vietnam</h3>
+          <ul class="dots">
+            <li>Built OCR pipelines with Azure Document Intelligence to extract data from complex administrative documents.</li>
+            <li>Evaluated LLM-powered voicebots to reduce hallucinations and response latency.</li>
+          </ul>
+        </li>
+        <li>
+          <h3><span class="when">[2025.01 – 2025.07]</span> AI/ML Engineer Intern — Bosch Global Software Technologies, Vietnam</h3>
+          <ul class="dots">
+            <li>Developed a deep-research platform with GPT-4 and LangGraph for multi-source search, synthesis, and report generation.</li>
+            <li>Ran large-scale validation and usability tests, and deployed AI applications on on-premise servers.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching Experience</h2>
+      <h3><span class="when">[2025.02 – Present]</span> Teaching Assistant — Faculty of Information Technology, Nguyen Tat Thanh University</h3>
+      <ul class="dots">
+        <li>[Spring 2025] 0101001787 – Advanced Mathematics A2</li>
+        <li>[Fall 2025] 0101070073 – Data Structures and Algorithms</li>
+      </ul>
+    </section>
+
+    <section id="awards">
+      <h2>Honors and Awards</h2>
+      <ul class="compact">
+        <li><span class="when">[2026]</span> <strong>First Prize</strong>, Artificial Intelligence Competition, FIT-NTTU</li>
+        <li><span class="when">[2026]</span> <strong>OpenAlex API Usage Grant ($1,000)</strong>, OurResearch / OpenAlex</li>
+        <li><span class="when">[2026]</span> <strong>Research Support / Funding</strong>, HySonLab, UAB</li>
+        <li><span class="when">[2025]</span> <strong>Third Prize</strong>, Data Science Competition, FIT-NTTU</li>
+        <li><span class="when">[2025]</span> <strong>Top 12 Finalist</strong>, Bosch CodeRace Challenge</li>
+        <li><span class="when">[2024]</span> <strong>Consolation Prize</strong>, Software Engineering Competition, FIT-NTTU</li>
       </ul>
     </section>
   </main>
+</div>
 
-  <footer>
-    <p>
-      © 2026 Nguyen Hong Cuong (Will) · College of Engineering & Computer Science, VinUniversity · Hanoi, Vietnam.
-    </p>
-  </footer>
+<footer>© 2026 Nguyen Hong Cuong (Will) · Built with Jekyll and hosted on GitHub Pages.</footer>
 
-  <div id="toast">Copied BibTeX to clipboard</div>
-
-  <script>
-    function handleAvatarError(img) {
-      if (!img.dataset.fallbackTried) {
-        img.dataset.fallbackTried = '1';
-        img.src = 'https://lh3.googleusercontent.com/d/1TjSL84PEAW2Bd-_ZwceGWzxSjny7afIZ=s800';
-      } else if (img.dataset.fallbackTried === '1') {
-        img.dataset.fallbackTried = '2';
-        img.src = 'avatar.jpg';
-      } else {
-        img.style.display = 'none';
-        document.getElementById('avatar-fallback').style.display = 'flex';
-      }
-    }
-
-    function toggleBox(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('open');
-    }
-
-    function copyText(id) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      });
-    }
-  </script>
 </body>
 </html>
